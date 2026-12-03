@@ -10,16 +10,16 @@ Groups: ctr = mock-inoculated (pigs 1-6); sw = swH1N1, A/swine/Denmark/2017 (pig
 
 ## Summary
 
-**Part A: 1 of 6 checks consistent, 3 with a minor deviation, 2 inconsistent.**
+**Part A: 1 of 6 checks consistent, 2 with a minor deviation, 3 inconsistent.**
 
-- **The data and the design are the authors'.** Every swH1N1 sample is virus-positive (16/16; >= 2 viral precursors identified in the run), while 0/12 controls and 0/16 huH1N1 samples are, and all infected samples show the interferon response (Q2). Our search finds as many peptides as the paper (99.5%), fewer protein groups (85.8%; protein inference differs, Q3).
+- **The data and the design are the authors'.** Every swH1N1 sample is virus-positive (16/16; >= 2 viral precursors identified in the run), while 0/12 controls and 0/16 huH1N1 samples are, and all infected samples show the interferon response (Q2). Our search finds as many peptides as the paper (99.5%; unmodified ones only, Q1), fewer protein groups (85.8%; protein inference differs, Q3).
 - **The biology of the interferon response reproduces**: MX1, MX2, ISG15 and IFI6 rise after both infections, viral protein is found after swH1N1 only, the upper trachea has more DEPs, and the lower trachea a larger share of antiviral DEPs (Q6).
 - **The published DEP lists do not reproduce.** 72% of the published DEPs that we quantify change in the same direction, but only 11% are DEPs in our data (Q5), and 26 of 54 claim parts hold (Q6). The single-protein claims beyond the interferon response, mostly proteins that the authors saw in one group only, do not hold.
 - **The published statistics explain much of this.** Missing values were set to 0 and the tests were not corrected across proteins (Q4); on our data, random group labels produce 43% as many DEPs as the real ones. Even our own searches of the same raw files agree only partly: 66% of the DEPs recur with the deposited viral FASTA (Q7) and 34% with the pool library (Q8). Lists made this way cannot be expected to agree protein by protein between analyses.
 
 |  | Question | Verdict | Key result |
 |---|---|---|---|
-| Q1 | Do our search settings match the authors' Spectronaut analysis? | minor deviation | 0 stated settings differ; unstated default differs: variable modifications per peptide |
+| Q1 | Do our search settings match the authors' Spectronaut analysis? | inconsistent | 1 stated setting differs: variable modifications (set, but none searched: 0 of 77,226 peptides modified); unstated default differs: none |
 | Q2 | Are the samples assigned to the right pigs and groups? | consistent | virus-positive: swH1N1 16/16, controls 0/12, huH1N1 0/16; ISG score above all controls in 32/32 infected |
 | Q3 | How do the identifications compare with the paper? | minor deviation | protein groups 85.8% and peptides 99.5% of the paper; 83.6% of the Table S3 proteins identified |
 | Q4 | Can the published statistics be reconstructed from Table S3? | minor deviation | 622/623 entries meet the stated cutoffs; missing values were set to 0 (44.6% of entries with \|log2 FC\| >= 8) |
@@ -37,9 +37,9 @@ Part B, variants of our workflow (no verdict):
 
 ## Q1. Do our search settings match the authors' Spectronaut analysis?
 
-**Verdict: minor deviation.** Consistent if every setting that the paper states and that defines the search space (FASTA, enzyme, modifications) is the same and all other differences are inherent to the software or intended; minor deviation if a Spectronaut default that the paper does not state differs in a way that changes the search space; inconsistent if a stated setting differs.
+**Verdict: inconsistent.** Consistent if every setting that the paper states and that defines the search space (FASTA, enzyme, modifications) is the same as searched, not only as set, and all other differences are inherent to the software or intended; minor deviation if a Spectronaut default that the paper does not state differs in a way that changes the search space; inconsistent if a stated setting differs.
 
-All 17 settings that the paper states or that Spectronaut sets by default were compared with ours. **0** stated settings differ; **1** unstated default differs: variable modifications per peptide.
+All 17 settings that the paper states or that Spectronaut sets by default were compared with ours. **1** stated setting differs (variable modifications); no unstated default differs.
 
 | Setting | Authors (paper; Spectronaut default) | Ours |  |
 |---|---|---|---|
@@ -50,8 +50,8 @@ All 17 settings that the paper states or that Spectronaut sets by default were c
 | enzyme | Trypsin/P and LysC | Trypsin/P (mode 0, specific) | same (LysC sites are a subset of Trypsin/P) |
 | missed cleavages | 2 (Spectronaut default) | 2 (library: 2) | same |
 | fixed modifications | Carbamidomethyl (C) | Carbamidomethyl (C) | same |
-| variable modifications | Acetyl (Protein N-term), Oxidation (M), Deamidation (N) | Acetyl (Protein N-term), Deamidation (N), Oxidation (M) | same |
-| variable modifications per peptide | 5 (Spectronaut default; not stated) | 2 in the library (maxNmods 5) | default differs |
+| variable modifications | Acetyl (Protein N-term), Oxidation (M), Deamidation (N) | set: Acetyl (Protein N-term), Deamidation (N), Oxidation (M); searched: none (all 77,226 peptides unmodified: the library predicted from the FASTA files holds no modified peptides) | differs |
+| variable modifications per peptide | 5 (Spectronaut default; not stated) | 2 in the library (maxNmods 5) | moot (no modified peptides searched) |
 | peptide length | 7-52 (Spectronaut default) | min. 7, max. mass 4600 Da | software |
 | precursor charge | from the library (DIA data) | 1-4 | software |
 | precursor / peptide FDR | q-value 0.01 (default), precursor PEP cutoff 0.1 | peptide FDR 0.01 | same |
@@ -61,9 +61,9 @@ All 17 settings that the paper states or that Spectronaut sets by default were c
 | normalisation | cross-run normalisation (default) | MaxLFQ normalisation (lfqNormType 1) | software |
 | contaminants | no contaminant database (not stated) | MaxQuant contaminants searched (True), removed before the analysis | software |
 
-The search space is the authors': the same pig FASTA file, the same viral proteins, the same enzyme specificity and the same modifications. MaxDIA limits library peptides to 2 variable modifications, where Spectronaut's default allows 5; peptides with three or more of acetylation, oxidation and deamidation are rare, so the effect on identifications is small.
+The protein sequences, the enzyme specificity and the fixed modification are the authors'. The variable modifications are not: mqpar.xml sets the authors' three, but the search contains no modified peptide (all 77,226 modification-specific peptides are unmodified). MaxDIA's library predicted from the FASTA files holds unmodified peptides only, so peptides with oxidised methionine, an acetylated protein N-terminus or deamidated asparagine, which Spectronaut searched, cannot be identified, and their spectra stay unexplained. The same holds for our other searches of these data: deposited FASTA: 0 of 77,046 peptides modified; pool library: 0 of 57,870 peptides modified; pool search (Laybourn_2024_pools): 0 of 64,913 peptides modified. How many identifications this costs cannot be measured from our searches. The per-peptide limit of variable modifications (Spectronaut default 5, MaxDIA 2) is moot as a result.
 
-The difference that matters for the comparison is how values enter the protein table. Spectronaut, as the authors ran it, keeps a precursor's quantity in a run only where it passes the run-wise q-value filter, and the authors imputed nothing, so a protein not identified in a run has no value there. MaxDIA transfers each precursor that passes the experiment-wide FDR into every run where its q-value in that run is below 0.9, so nearly every protein has a value in nearly every run (Q2). The questions below therefore analyse two layers of our search: **as reported** and **run-filtered**, the latter keeping a value only where the protein group has a precursor with q-value <= 0.01 and PEP <= 0.1 in that run, as an approximation of the authors' processing.
+The second difference that matters for the comparison is how values enter the protein table. Spectronaut, as the authors ran it, keeps a precursor's quantity in a run only where it passes the run-wise q-value filter, and the authors imputed nothing, so a protein not identified in a run has no value there. MaxDIA transfers each precursor that passes the experiment-wide FDR into every run where its q-value in that run is below 0.9, so nearly every protein has a value in nearly every run (Q2). The questions below therefore analyse two layers of our search: **as reported** and **run-filtered**, the latter keeping a value only where the protein group has a precursor with q-value <= 0.01 and PEP <= 0.1 in that run, as an approximation of the authors' processing.
 
 
 ## Q2. Are the samples assigned to the right pigs and groups?
@@ -141,7 +141,7 @@ Viral protein and viral RNA are different measures from different tissue pieces,
 | protein groups per run, detected (median) |  | 6,345 | 6,346 | 6,686 |
 | Table S3 proteins identified | all | 371/444 (83.6%) | 367/444 (82.7%) | 358/444 (80.6%) |
 
-Our search identifies 99.5% of the paper's peptides but only 85.8% of its protein groups. With practically the same peptides, the difference most likely lies in protein inference: MaxQuant merges proteins whose peptides are all shared into one group (the pig proteome holds many unreviewed TrEMBL isoforms of the same gene), while Spectronaut appears to keep more isoform-level groups apart (Q5 shows published accessions that sit inside larger MaxQuant groups). The two counts are therefore not a measure of sensitivity.
+Our search identifies 99.5% of the paper's peptides but only 85.8% of its protein groups. With practically the same peptides, the difference most likely lies in protein inference: MaxQuant merges proteins whose peptides are all shared into one group (the pig proteome holds many unreviewed TrEMBL isoforms of the same gene), while Spectronaut appears to keep more isoform-level groups apart (Q5 shows published accessions that sit inside larger MaxQuant groups). The two counts are therefore not a measure of sensitivity. Our peptides are unmodified ones only, since our library holds no modified peptides (Q1); the paper does not say whether it counts modified forms of a peptide separately.
 
 The paper's 3,830 'quantified' protein groups compare best with the 3,573 groups we detect in all 44 runs; the paper's 17,526 'quantified' peptides do not match our 6,680 peptides detected in all runs, so the authors' definition remains unclear. Per run, MaxDIA reports a value for 7,317 groups (median) but detects 6,345 (Q1, Q2).
 
@@ -416,7 +416,7 @@ A median of 34% of our DEPs recur with the pool library (matched groups: 6,762, 
 
 |  | Paper | This analysis | Note |
 |---|---|---|---|
-| Q1 | Spectronaut 17.4, library from DIA searches of pools; settings in sections 2.3.2-2.3.3 | 0 stated settings differ; unstated default differs: variable modifications per peptide | no parameter file deposited; Spectronaut defaults where the paper says default |
+| Q1 | Spectronaut 17.4, library from DIA searches of pools; settings in sections 2.3.2-2.3.3 | 1 stated setting differs: variable modifications (set, but none searched: 0 of 77,226 peptides modified); unstated default differs: none | no parameter file deposited; Spectronaut defaults where the paper says default |
 | Q2 | 22 pigs: 6 control, 8 swH1N1, 8 huH1N1; upper and lower trachea | virus-positive: swH1N1 16/16, controls 0/12, huH1N1 0/16; ISG score above all controls in 32/32 infected | run -> pig from the run numbers, pig -> group from GEO; tested with viral peptides and ISGs |
 | Q3 | 8,935 protein groups (76,690 peptides) identified; 3,830 (17,526 peptides) quantified | protein groups 85.8% and peptides 99.5% of the paper; 83.6% of the Table S3 proteins identified | Spectronaut groups proteins differently; 'quantified' is not defined in the paper |
 | Q4 | one-way ANOVA, Tukey post hoc; padj < 0.05 and \|log2 FC\| >= 1 (section 2.7) | 622/623 entries meet the stated cutoffs; missing values were set to 0 (44.6% of entries with \|log2 FC\| >= 8) | missing-value handling not stated; reconstructed: missing = 0 on the log2 scale |
@@ -429,6 +429,7 @@ A median of 34% of our DEPs recur with the pool library (matched groups: 6,762, 
 
 - The authors deposited neither a protein matrix nor a Spectronaut report, so the comparison stops at the published DEP lists and the text; their statistics are reconstructed from Table S3 (Q4).
 - The run-filtered layer approximates Spectronaut's run-wise filtering with MaxDIA's precursor q-value and PEP per run. Spectronaut's own scoring, its protein-level run-wise q-value (0.05) and its protein quantities from filtered precursors are not reproduced; our protein quantities stay MaxQuant's LFQ.
+- MaxDIA's library predicted from the FASTA files holds no modified peptides (Q1), while the authors searched oxidation, acetylation and deamidation. Peptides with these modifications are missing from all our searches; how much this costs cannot be measured from our data.
 - Spectronaut and MaxQuant group proteins differently. A published accession is matched to the MaxQuant group that contains it, which for isoform-level groups of Spectronaut is a larger group with other quantities (Q5).
 - The pig numbering of the lower-trachea runs is inferred from the run numbers. The data confirm the group of every sample but not which pig of a group a lower-trachea sample comes from (Q2).
 - MaxDIA results differ between nearly identical searches (Q7): single proteins near the identification or significance thresholds can come out either way.
@@ -437,4 +438,4 @@ A median of 34% of our DEPs recur with the pool library (matched groups: 6,762, 
 
 ## Software
 
-MaxQuant: ours 2.9.0.0, deposited FASTA 2.9.0.0, pool library 2.9.0.0; python 3.13.9, pandas 3.0.0, numpy 2.4.1, scipy 1.16.3, matplotlib 3.10.8, openpyxl 3.1.5; runtime 57 s.
+MaxQuant: ours 2.9.0.0, deposited FASTA 2.9.0.0, pool library 2.9.0.0; python 3.13.9, pandas 3.0.0, numpy 2.4.1, scipy 1.16.3, matplotlib 3.10.8, openpyxl 3.1.5; runtime 61 s.

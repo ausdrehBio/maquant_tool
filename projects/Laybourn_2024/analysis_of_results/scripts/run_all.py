@@ -44,7 +44,8 @@ def findings(res):
         f"{q2.get('hu_positive', '?')}/16 huH1N1 samples are, and all infected samples show the "
         "interferon response (Q2). Our "
         "search finds as many "
-        f"peptides as the paper ({lb.pct(q3.get('ratio_peptides'))}), fewer protein groups "
+        f"peptides as the paper ({lb.pct(q3.get('ratio_peptides'))}; unmodified ones only, Q1), "
+        "fewer protein groups "
         f"({lb.pct(q3.get('ratio_groups'))}; protein inference differs, Q3).",
         "- **The biology of the interferon response reproduces**: MX1, MX2, ISG15 and IFI6 "
         "rise after both infections, viral protein is found after swH1N1 only, the upper "
@@ -149,6 +150,10 @@ def main():
         "precursor q-value and PEP per run. Spectronaut's own scoring, its protein-level "
         "run-wise q-value (0.05) and its protein quantities from filtered precursors are not "
         "reproduced; our protein quantities stay MaxQuant's LFQ.",
+        "- MaxDIA's library predicted from the FASTA files holds no modified peptides (Q1), "
+        "while the authors searched oxidation, acetylation and deamidation. Peptides with these "
+        "modifications are missing from all our searches; how much this costs cannot be "
+        "measured from our data.",
         "- Spectronaut and MaxQuant group proteins differently. A published accession is "
         "matched to the MaxQuant group that contains it, which for isoform-level groups of "
         "Spectronaut is a larger group with other quantities (Q5).",

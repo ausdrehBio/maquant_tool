@@ -128,7 +128,9 @@ def main():
         "peptides are all shared into one group (the pig proteome holds many unreviewed TrEMBL "
         "isoforms of the same gene), while Spectronaut appears to keep more isoform-level groups "
         "apart (Q5 shows published accessions that sit inside larger MaxQuant groups). The two "
-        "counts are therefore not a measure of sensitivity.",
+        "counts are therefore not a measure of sensitivity. Our peptides are unmodified ones "
+        "only, since our library holds no modified peptides (Q1); the paper does not say whether "
+        "it counts modified forms of a peptide separately.",
         "",
         f"The paper's 3,830 'quantified' protein groups compare best with the "
         f"{lb.thousands(ours['groups_all_runs'])} groups we detect in all 44 runs; the paper's "
