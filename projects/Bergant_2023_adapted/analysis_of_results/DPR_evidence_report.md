@@ -90,12 +90,14 @@ The FDR is controlled for the entire list, but false hits are not evenly distrib
 
 The same thing happens here. Most of the roughly 90,000 peptides identified are ordinary human peptides, a group with abundant true hits. DPR-specific peptides are few and new, and they are drawn from a large added search space, so false hits make up a much larger share of them:
 
-| | Peptides | Decoys | Decoys / peptides |
+| | Peptides (real sequences) | Decoy hits (reversed sequences, counted separately) | Decoys / peptides |
 |---|---|---|---|
 | Whole search | ~89,800 | 343 | 0.4 % |
 | DPR-specific peptides only | 317 | 8 | 2.5 % |
 
-Decoys can be classified as "DPR-specific" in exactly the same way as real peptides. We can therefore follow the decoys through every filter, and the decoys that remain estimate the false hits that remain (Section 5).
+The 8 decoys are **not part of the 317**. They are additional hits to reversed sequences that passed the same 1 % cutoff and fit the same "DPR-specific" definition (Section 4), here applied to reversed DPR sequences. Because random matches hit real and reversed sequences at about the same rate, the 8 decoys imply that about 8 of the 317 real peptides are also random matches. They do not reveal which ones. The decoys work like a mock plate: the colonies on it estimate the background on the test plate, without identifying individual background colonies.
+
+Because every filter is applied to real peptides and decoys alike, we can follow the decoys through all filters. The decoys that remain estimate the false hits that remain (Section 5).
 
 ## 4. Which peptides count as DPR-specific
 
@@ -149,6 +151,8 @@ The filters are applied one after another, and each step keeps only the peptides
 | L7 | Not a deamidated known peptide | 95 | 1 | 4 | 4.2 % | 24 | 46 | 19 | 6 |
 | L8 | ≥ 3 runs | 51 | 44 | 1 | 2.0 % | 12 | 23 | 12 | 4 |
 | L9 | One spectrum without deamidation | **37** | 14 | **1** | 2.7 % | **8** | **16** | **9** | **4** |
+
+"Peptides left" and the class columns count real sequences only. The decoys are counted separately (Section 3.3).
 
 ![Figure 1: number of DPR-specific peptides left after each filter, by class](figures/dpr_filter_cascade.png)
 

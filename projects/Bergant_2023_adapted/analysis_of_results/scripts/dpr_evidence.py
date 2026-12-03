@@ -91,6 +91,7 @@ CONTAMINANTS = REPO_DIR / "MaxQuant_v.2.9.0" / "bin" / "conf" / "contaminants.fa
 # ---------------------------------------------------------------- settings
 PEP_MAX = 0.01          # best main-search PEP
 MIN_RUNS = 3            # runs with a main-search identification
+CASCADE_FIGURE_LEVEL = 7  # the cascade figure shows L0..L7; the tables keep all levels
 ANCHOR = 5              # residues that must match a viral sequence to count as an anchor
 LOOKALIKE_PPM = 10      # mass window of the isobaric-twin check
 MSMS_TYPES = {"MSMS", "MULTI-MSMS", "MULTI-SECPEP"}
@@ -525,6 +526,7 @@ def viral_groups(txt_dir, db):
 
 # ---------------------------------------------------------------- figures
 def figure_cascade(levels):
+    levels = levels.iloc[:CASCADE_FIGURE_LEVEL + 1]
     labels = [f"L{i}  {name}" for i, name in enumerate(levels["filter"])]
     fig, ax = plt.subplots(figsize=(9, 0.42 * len(levels) + 1.6))
     y = np.arange(len(levels))[::-1]
@@ -545,7 +547,8 @@ def figure_cascade(levels):
     ax.set_xlabel("DPR-specific target peptides left")
     ax.grid(axis="x", color=GRID, linewidth=0.8)
     ax.set_axisbelow(True)
-    ax.set_title("Filters of increasing strictness: what is left after each step", pad=26)
+    ax.set_title(f"Filters of increasing strictness: what is left after each step "
+                 f"(L0-L{len(levels) - 1})", pad=26)
     ax.legend(ncol=4, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=8.5,
               handlelength=1.2, columnspacing=1.2)
     return save_fig(fig, "dpr_filter_cascade")
@@ -778,6 +781,9 @@ def main():
                   "Decoys failing"]),
         "",
         f"![Filter cascade]({fig_cascade})",
+        "",
+        f"*The figure shows L0-L{min(CASCADE_FIGURE_LEVEL, len(FILTERS))}; the table above has "
+        "all levels.*",
         "",
         f"## Peptides that pass all filters ({nk})",
         "",

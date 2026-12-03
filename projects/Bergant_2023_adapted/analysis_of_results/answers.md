@@ -57,6 +57,8 @@ Each filter on its own: peptides failing it, peptides failing only this filter (
 
 ![Filter cascade](figures/dpr_filter_cascade.png)
 
+*The figure shows L0-L7; the table above has all levels.*
+
 ## Peptides that pass all filters (37)
 
 | Peptide | Origin | Where | Best PEP | Main-search spectra | Runs | Conditions (MS/MS) | DPR entries |
@@ -264,4 +266,4 @@ The two searches differ in the number of runs as well (67 vs 42), so counts shou
 
 Canonical FASTA files: <repo>/projects/Bergant_2023/data/ensembl_human_GRCh37-75.fa, <repo>/projects/Bergant_2023/data/Flu_H1N1_PR8.fasta, <repo>/projects/Bergant_2023/data/Flu_H7N7_SC35M.fasta, <repo>/MaxQuant_v.2.9.0/bin/conf/contaminants.fasta; checked against results/run_info.txt.
 
-Python 3.9.6, pandas 2.3.3, numpy 2.0.2, matplotlib 3.9.4; runtime 30 s.
+Python 3.9.6, pandas 2.3.3, numpy 2.0.2, matplotlib 3.9.4; runtime 31 s.
